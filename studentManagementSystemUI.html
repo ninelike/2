@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生信息管理系统</title>
+    <link rel="stylesheet" href="studentManagementSystemUI.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">学生信息管理系统</h1>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active">首页</a>
+                <a href="#" class="nav-link">设置</a>
+                <a href="#" class="nav-link">帮助</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 页面标题和操作区 -->
+            <div class="page-header">
+                <h2>学生信息列表</h2>
+                <div class="action-bar">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索学生..." class="search-input">
+                        <button id="searchButton" class="search-button">搜索</button>
+                    </div>
+                    <button id="addStudentButton" class="add-button">添加学生</button>
+                </div>
+            </div>
+
+            <!-- 学生信息表格 -->
+            <div class="table-container">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>学号</th>
+                            <th>姓名</th>
+                            <th>年龄</th>
+                            <th>专业</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- 学生数据将通过JavaScript动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页控件 -->
+            <div class="pagination">
+                <button class="page-button prev" disabled>上一页</button>
+                <button class="page-button active">1</button>
+                <button class="page-button next" disabled>下一页</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 添加/编辑学生模态框 -->
+    <div id="studentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加学生</h3>
+                <button id="closeModal" class="close-button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentId">学号</label>
+                        <input type="text" id="studentId" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentName">姓名</label>
+                        <input type="text" id="studentName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentAge">年龄</label>
+                        <input type="number" id="studentAge" class="form-input" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentMajor">专业</label>
+                        <input type="text" id="studentMajor" class="form-input" required>
+                    </div>
+                    <input type="hidden" id="editMode">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButton" class="cancel-button">取消</button>
+                <button id="saveButton" class="save-button">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认删除模态框 -->
+    <div id="deleteModal" class="modal hidden">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button id="closeDeleteModal" class="close-button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>您确定要删除该学生信息吗？此操作无法撤销。</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelDeleteButton" class="cancel-button">取消</button>
+                <button id="confirmDeleteButton" class="delete-button">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification hidden"></div>
+
+    <script src="studentManagementSystemUI.js"></script>
+</body>
+</html>
